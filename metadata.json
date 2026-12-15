@@ -1,0 +1,6 @@
+{
+  "name": "陈墨 · MO — 作品集与思考录",
+  "description": "融合交互粒子动效、作品展厅、Markdown 写作台与跨平台社交矩阵的暗黑科技感个人博客平台。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
