@@ -12,10 +12,7 @@ interface ConnectViewProps {
 }
 
 const PLATFORM_KIND_OPTIONS: Array<{ value: PlatformKind; label: string }> = [
-  { value: 'x', label: 'X (Twitter)' },
   { value: 'github', label: 'GitHub' },
-  { value: 'instagram', label: 'Instagram' },
-  { value: 'facebook', label: 'Facebook' },
   { value: 'linkedin', label: 'LinkedIn' },
   { value: 'dribbble', label: 'Dribbble' },
   { value: 'email', label: 'Email' },
@@ -102,7 +99,7 @@ export function ConnectView({
             个人外部平台与联络入口
           </h1>
           <p className="max-w-2xl text-[15px] leading-relaxed text-slate-400">
-            这里集中展示并管理我的所有外部主页，包括 X、GitHub、Instagram、Facebook 等平台。你可以随时新增、修改链接，或控制哪些平台展示在首页精选区。
+            这里集中展示并管理我的所有外部主页，包括 GitHub 与 Email 等联络入口。你可以随时新增、修改链接，或控制哪些平台展示在首页精选区。
           </p>
         </div>
 
@@ -173,7 +170,7 @@ export function ConnectView({
                 type="text"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="例如：X、Dribbble、Bilibili"
+                placeholder="例如：GitHub、Dribbble、Bilibili"
                 className="h-11 w-full rounded-lg border border-white/[0.1] bg-[#050507] px-3.5 text-sm text-white placeholder:text-slate-500 focus:border-[#3B82F6] focus:outline-none"
               />
             </div>
@@ -187,7 +184,7 @@ export function ConnectView({
                 type="text"
                 value={form.handle}
                 onChange={(e) => setForm({ ...form, handle: e.target.value })}
-                placeholder="例如：@johnjiao123"
+                placeholder="例如：@jiaojinqian"
                 className="h-11 w-full rounded-lg border border-white/[0.1] bg-[#050507] px-3.5 text-sm text-white placeholder:text-slate-500 focus:border-[#3B82F6] focus:outline-none"
               />
             </div>

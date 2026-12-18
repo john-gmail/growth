@@ -194,7 +194,7 @@ export function HomeView({
               <span>·</span>
               <span>开源工程实验</span>
               <span>·</span>
-              <span>X / GitHub / Instagram / Facebook</span>
+              <span>GitHub / 独立产品 / 邮件联络</span>
               <span>·</span>
             </div>
           ))}
@@ -400,7 +400,11 @@ export function HomeView({
           </button>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          className={`grid gap-5 sm:grid-cols-2 ${
+            visiblePlatforms.length <= 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+          }`}
+        >
           {visiblePlatforms.map((platform) => (
             <SpotlightCard key={platform.id} enableTilt>
               <a

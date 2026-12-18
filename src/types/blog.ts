@@ -7,10 +7,7 @@ export type WorkCategory = '全部' | 'MBTI 系列' | '独立应用' | '开源�
 export type ArticleCategory = '全部' | '系统架构' | '交互美学' | '工程笔记' | '独立思考';
 
 export type PlatformKind =
-  | 'x'
   | 'github'
-  | 'instagram'
-  | 'facebook'
   | 'linkedin'
   | 'dribbble'
   | 'email'

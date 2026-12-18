@@ -244,7 +244,7 @@ const radius = Math.max(0.6, particle.baseSize * scale);
     id: 'article-independent-web-presence',
     title: '在算法分发时代，重建一座属于自己的数字主场',
     summary:
-      'X、GitHub、Instagram 与 Facebook 各自连接不同的社群，而个人博客应当成为汇聚所有作品、长文与外部入口的中心枢纽。',
+      'GitHub 开源仓库、线上独立产品与邮件联络各自连接不同的协作者，而个人博客应当成为汇聚所有作品、长文与外部入口的中心枢纽。',
     category: '系统架构',
     publishedAt: '2026-10-25',
     updatedAt: '2026-10-25',
@@ -252,23 +252,23 @@ const radius = Math.max(0.6, particle.baseSize * scale);
     status: 'published',
     content: `# 在算法分发时代，重建一座属于自己的数字主场
 
-社交平台擅长即时传播与碰撞灵感，但信息流天生容易遗忘。一条精心打磨的动态，在 48 小时后就会沉入时间线底部。
+外部平台擅长代码协作与即时触达，但碎片化信息流天生容易分散注意力。唯有独立站点，才能将作品、代码与思考长期沉淀下来。
 
 ## 中心辐射型个人数字矩阵
 
 我习惯将自己的线上足迹划分为两个互补的层次：
 
 1. **中心主场（本站）**：沉淀系统化的作品案例、长周期思考文章以及完整个人联络方式，不受任何平台排版与算法限制。
-2. **前沿触点（外部社交矩阵）**：在 **GitHub** 分享开源项目与代码，在 **X** 记录实时思考与动态，在 **Instagram** 留存影像瞬间，在 **Facebook** 保持朋友与社群连接。
+2. **外部节点（开源与联络）**：在 **GitHub** 分享开源项目与工程代码，通过独立的线上 Web 应用展示交互实验，并用 **Email** 保持直接高效的交流连接。
 
-这种架构让每一次短内容的曝光，最终都能回到一个清晰、完整且完全由你掌控的个人空间。`,
+这种架构让每一次作品访问与代码协作，最终都能回到一个清晰、完整且完全由你掌控的个人空间。`,
   },
 ];
 
 export const SEED_PLATFORMS: SocialPlatform[] = [
   {
     id: 'platform-github',
-    name: 'GitHub',
+    name: 'GitHub (jiaojinqian)',
     kind: 'github',
     handle: '@jiaojinqian',
     url: 'https://github.com/jiaojinqian',
@@ -277,33 +277,13 @@ export const SEED_PLATFORMS: SocialPlatform[] = [
     showOnHome: true,
   },
   {
-    id: 'platform-x',
-    name: 'X (Twitter)',
-    kind: 'x',
-    handle: '@johnjiao123',
-    url: 'https://x.com/johnjiao123',
-    description: '实时分享产品思考、技术动态与独立项目进展。',
-    activityNote: '日常观点与灵感同步',
-    showOnHome: true,
-  },
-  {
-    id: 'platform-instagram',
-    name: 'Instagram',
-    kind: 'instagram',
-    handle: '@johnjiao123',
-    url: 'https://www.instagram.com/johnjiao123/',
-    description: '记录生活影像、视觉观察与个人日常片段。',
-    activityNote: '视觉记录与生活动态',
-    showOnHome: true,
-  },
-  {
-    id: 'platform-facebook',
-    name: 'Facebook',
-    kind: 'facebook',
-    handle: 'john.jiao.79',
-    url: 'https://www.facebook.com/john.jiao.79',
-    description: '朋友互动、社群交流与个人动态分享主页。',
-    activityNote: '个人主页与社交联络',
+    id: 'platform-github-john',
+    name: 'GitHub (john-gmail)',
+    kind: 'github',
+    handle: '@john-gmail',
+    url: 'https://github.com/john-gmail',
+    description: '独立开源代码仓库、实用开发工具与站点源码合集。',
+    activityNote: '开源项目与代码归档',
     showOnHome: true,
   },
   {
@@ -314,6 +294,6 @@ export const SEED_PLATFORMS: SocialPlatform[] = [
     url: 'mailto:jiaobq123@gmail.com',
     description: '项目合作、技术交流或任何想法，欢迎随时来信联系。',
     activityNote: '直接邮件联络入口',
-    showOnHome: false,
+    showOnHome: true,
   },
 ];

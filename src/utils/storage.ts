@@ -10,7 +10,7 @@ import {
 } from '../types/blog';
 import { SEED_ARTICLES, SEED_PLATFORMS } from '../data/seed';
 
-export const STORAGE_KEY = 'johnjiao_blog_platform_v2';
+export const STORAGE_KEY = 'johnjiao_blog_platform_v3';
 
 export interface ArticleDraftInput {
   id?: string;
@@ -44,7 +44,7 @@ export function validateArticleInput(input: ArticleDraftInput): string | null {
 
 export function validatePlatformInput(input: PlatformDraftInput): string | null {
   if (!input.name.trim()) {
-    return '请输入平台名称，例如 X、GitHub 或 Bilibili。';
+    return '请输入平台名称，例如 GitHub、Dribbble 或 Bilibili。';
   }
   if (!input.handle.trim()) {
     return '请输入账号名称或标识，例如 @username。';
