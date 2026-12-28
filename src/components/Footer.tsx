@@ -22,7 +22,7 @@ export function Footer({ platforms, onNavigate }: FooterProps) {
             JOHN JIAO
           </button>
           <p className="text-sm text-slate-400">
-            独立开发者 · 作品集与长期思考空间 · © 2026
+            独立开发者 · 作品集与 GitHub 项目 · © 2026
           </p>
         </div>
 

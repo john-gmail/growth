@@ -1,15 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
-import { AppRoute, Article, ParticleMode, SocialPlatform, WorkItem } from './types/blog';
+import { AppRoute, ParticleMode, SocialPlatform, WorkItem } from './types/blog';
 import { SEED_WORKS } from './data/seed';
 import {
-  ArticleDraftInput,
-  deleteArticleById,
   deletePlatformById,
   loadPersistedState,
   PlatformDraftInput,
   savePersistedState,
-  upsertArticle,
   upsertPlatform,
 } from './utils/storage';
 import { ParticleFieldCanvas } from './components/ParticleFieldCanvas';
@@ -17,9 +14,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomeView } from './components/HomeView';
 import { WorksView } from './components/WorksView';
-import { JournalView } from './components/JournalView';
-import { ArticleReaderView } from './components/ArticleReaderView';
-import { MarkdownStudio } from './components/MarkdownStudio';
+import { GitHubView } from './components/GitHubProjects';
 import { ConnectView } from './components/ConnectView';
 import { WorkDetailModal } from './components/WorkDetailModal';
 
@@ -34,20 +29,15 @@ export default function App() {
   const initialState = useMemo(() => loadPersistedState(), []);
 
   const [route, setRoute] = useState<AppRoute>('home');
-  const [articles, setArticles] = useState<Article[]>(initialState.articles);
   const [platforms, setPlatforms] = useState<SocialPlatform[]>(initialState.platforms);
   const [particleMode, setParticleMode] = useState<ParticleMode>(initialState.particleMode);
 
   const [selectedWork, setSelectedWork] = useState<WorkItem | null>(null);
-  const [activeArticleId, setActiveArticleId] = useState<string>(
-    initialState.articles[0]?.id ?? '',
-  );
-  const [editingArticleId, setEditingArticleId] = useState<string | null>(null);
   const [warpTrigger, setWarpTrigger] = useState<number>(0);
 
   useEffect(() => {
-    savePersistedState({ articles, platforms, particleMode });
-  }, [articles, platforms, particleMode]);
+    savePersistedState({ platforms, particleMode });
+  }, [platforms, particleMode]);
 
   const navigateTo = (nextRoute: AppRoute) => {
     if (nextRoute !== route) {
@@ -55,45 +45,6 @@ export default function App() {
     }
     setRoute(nextRoute);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleReadArticle = (articleId: string) => {
-    setActiveArticleId(articleId);
-    setWarpTrigger((n) => n + 1);
-    setRoute('article');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleOpenNewArticle = () => {
-    setEditingArticleId(null);
-    navigateTo('studio');
-  };
-
-  const handleEditArticle = (articleId: string) => {
-    setEditingArticleId(articleId);
-    navigateTo('studio');
-  };
-
-  const handleSaveArticle = (input: ArticleDraftInput) => {
-    const { articles: nextArticles, saved } = upsertArticle(articles, input);
-    setArticles(nextArticles);
-    setEditingArticleId(null);
-    if (saved.status === 'published') {
-      setActiveArticleId(saved.id);
-      setWarpTrigger((n) => n + 1);
-      setRoute('article');
-    } else {
-      navigateTo('journal');
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleDeleteArticle = (articleId: string) => {
-    const next = deleteArticleById(articles, articleId);
-    setArticles(next);
-    if (activeArticleId === articleId) {
-      setActiveArticleId(next[0]?.id ?? '');
-    }
   };
 
   const handleSavePlatform = (input: PlatformDraftInput) => {
@@ -105,18 +56,6 @@ export default function App() {
     setPlatforms((prev) => deletePlatformById(prev, id));
   };
 
-  const activeArticle =
-    articles.find((a) => a.id === activeArticleId) ?? articles[0] ?? null;
-
-  const editingArticle =
-    editingArticleId ? articles.find((a) => a.id === editingArticleId) ?? null : null;
-
-  const relatedArticles = activeArticle
-    ? articles
-        .filter((a) => a.id !== activeArticle.id && a.status === 'published')
-        .slice(0, 2)
-    : [];
-
   return (
     <MotionConfig reducedMotion="user">
       <div
@@ -127,11 +66,7 @@ export default function App() {
         <ParticleFieldCanvas mode={particleMode} warpTrigger={warpTrigger} />
 
         {/* Fixed 3-Zone Top Navigation */}
-        <Navbar
-          activeRoute={route}
-          onNavigate={navigateTo}
-          onOpenNewArticle={handleOpenNewArticle}
-        />
+        <Navbar activeRoute={route} onNavigate={navigateTo} />
 
         {/* Sci-fi Warp Light Beam on Page Transition */}
         <AnimatePresence>
@@ -154,12 +89,10 @@ export default function App() {
               <motion.div key="home" {...PAGE_TRANSITION}>
                 <HomeView
                   works={SEED_WORKS}
-                  articles={articles}
                   platforms={platforms}
                   particleMode={particleMode}
                   onChangeParticleMode={setParticleMode}
                   onSelectWork={setSelectedWork}
-                  onReadArticle={handleReadArticle}
                   onNavigate={navigateTo}
                 />
               </motion.div>
@@ -171,37 +104,9 @@ export default function App() {
               </motion.div>
             )}
 
-            {route === 'journal' && (
-              <motion.div key="journal" {...PAGE_TRANSITION}>
-                <JournalView
-                  articles={articles}
-                  onReadArticle={handleReadArticle}
-                  onEditArticle={handleEditArticle}
-                  onDeleteArticle={handleDeleteArticle}
-                  onCreateNew={handleOpenNewArticle}
-                />
-              </motion.div>
-            )}
-
-            {route === 'article' && activeArticle && (
-              <motion.div key={`article-${activeArticle.id}`} {...PAGE_TRANSITION}>
-                <ArticleReaderView
-                  article={activeArticle}
-                  relatedArticles={relatedArticles}
-                  onBack={() => navigateTo('journal')}
-                  onEdit={handleEditArticle}
-                  onReadArticle={handleReadArticle}
-                />
-              </motion.div>
-            )}
-
-            {route === 'studio' && (
-              <motion.div key={`studio-${editingArticleId ?? 'new'}`} {...PAGE_TRANSITION}>
-                <MarkdownStudio
-                  editingArticle={editingArticle}
-                  onSaveArticle={handleSaveArticle}
-                  onCancel={() => navigateTo(editingArticle ? 'article' : 'journal')}
-                />
+            {route === 'github' && (
+              <motion.div key="github" {...PAGE_TRANSITION}>
+                <GitHubView />
               </motion.div>
             )}
 

@@ -10,7 +10,7 @@ interface WorksViewProps {
   onSelectWork: (work: WorkItem) => void;
 }
 
-const WORK_CATEGORIES: WorkCategory[] = ['全部', 'MBTI 系列', '独立应用', '开源项目'];
+const WORK_CATEGORIES: WorkCategory[] = ['全部', 'MBTI 系列', '独立应用'];
 
 export function WorksView({ works, onSelectWork }: WorksViewProps) {
   const [category, setCategory] = useState<WorkCategory>('全部');
@@ -22,10 +22,10 @@ export function WorksView({ works, onSelectWork }: WorksViewProps) {
         <div className="space-y-3">
           <p className="text-sm font-medium text-[#38BDF8]">作品档案</p>
           <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            线上产品与开源项目展厅
+            线上产品展厅
           </h1>
           <p className="max-w-xl text-[15px] leading-relaxed text-slate-400">
-            收录已上线运行的 MBTI 系列应用、LX 独立站点以及 GitHub 开源项目。点击卡片可查看详细介绍，或直接访问线上地址。
+            收录已上线运行的 MBTI 系列应用与 LX 独立站点。点击卡片可查看详细介绍，或直接访问线上地址；GitHub 公开项目与在线预览在「GitHub 项目」模块。
           </p>
         </div>
 

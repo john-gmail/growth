@@ -1,10 +1,8 @@
-export type AppRoute = 'home' | 'works' | 'journal' | 'article' | 'studio' | 'connect';
+export type AppRoute = 'home' | 'works' | 'github' | 'connect';
 
 export type ParticleMode = 'orbital' | 'matrix' | 'pulse';
 
-export type WorkCategory = '全部' | 'MBTI 系列' | '独立应用' | '开源项目';
-
-export type ArticleCategory = '全部' | '系统架构' | '交互美学' | '工程笔记' | '独立思考';
+export type WorkCategory = '全部' | 'MBTI 系列' | '独立应用';
 
 export type PlatformKind =
   | 'github'
@@ -30,16 +28,19 @@ export interface WorkItem {
   repoUrl?: string;
 }
 
-export interface Article {
-  id: string;
+export interface GitHubProject {
+  /** Repository name on github.com/john-gmail */
+  repo: string;
   title: string;
-  summary: string;
-  category: Exclude<ArticleCategory, '全部'>;
-  content: string;
-  publishedAt: string;
+  description: string;
+  language: string;
   updatedAt: string;
-  featured?: boolean;
-  status: 'published' | 'draft';
+  repoUrl: string;
+  /** Online preview (GitHub Pages) when one is live. */
+  previewUrl?: string;
+  /** Note shown instead of a preview button when there is no live preview. */
+  previewNote?: string;
+  highlights: string[];
 }
 
 export interface SocialPlatform {
@@ -53,31 +54,7 @@ export interface SocialPlatform {
   showOnHome: boolean;
 }
 
-export interface HeadingItem {
-  id: string;
-  text: string;
-  level: 1 | 2 | 3;
-}
-
-export type InlineToken =
-  | { type: 'text'; value: string }
-  | { type: 'bold'; value: string }
-  | { type: 'italic'; value: string }
-  | { type: 'strike'; value: string }
-  | { type: 'code'; value: string }
-  | { type: 'link'; label: string; href: string };
-
-export type MarkdownBlock =
-  | { type: 'heading'; level: 1 | 2 | 3; id: string; tokens: InlineToken[]; rawText: string }
-  | { type: 'paragraph'; tokens: InlineToken[] }
-  | { type: 'code'; language: string; code: string }
-  | { type: 'blockquote'; tokens: InlineToken[] }
-  | { type: 'ul'; items: InlineToken[][] }
-  | { type: 'ol'; items: InlineToken[][] }
-  | { type: 'hr' };
-
 export interface PersistedBlogData {
-  articles: Article[];
   platforms: SocialPlatform[];
   particleMode: ParticleMode;
 }

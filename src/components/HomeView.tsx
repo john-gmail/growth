@@ -1,20 +1,19 @@
 import { ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
-import { AppRoute, Article, ParticleMode, SocialPlatform, WorkItem } from '../types/blog';
+import { AppRoute, ParticleMode, SocialPlatform, WorkItem } from '../types/blog';
 import { HERO_VISUAL_URL } from '../data/seed';
-import { calculateReadingStats } from '../utils/markdown';
 import { SafeImage } from './SafeImage';
 import { SpotlightCard } from './SpotlightCard';
 import { SocialBrandIcon } from './SocialBrandIcon';
+import { GitHubProjectsSection } from './GitHubProjects';
+import { GITHUB_PROJECTS } from '../data/githubProjects';
 
 interface HomeViewProps {
   works: WorkItem[];
-  articles: Article[];
   platforms: SocialPlatform[];
   particleMode: ParticleMode;
   onChangeParticleMode: (mode: ParticleMode) => void;
   onSelectWork: (work: WorkItem) => void;
-  onReadArticle: (articleId: string) => void;
   onNavigate: (route: AppRoute) => void;
 }
 
@@ -26,16 +25,12 @@ const PARTICLE_MODES: Array<{ id: ParticleMode; label: string }> = [
 
 export function HomeView({
   works,
-  articles,
   platforms,
   particleMode,
   onChangeParticleMode,
   onSelectWork,
-  onReadArticle,
   onNavigate,
 }: HomeViewProps) {
-  const publishedArticles = articles.filter((a) => a.status === 'published');
-  const latestArticles = publishedArticles.slice(0, 4);
   const homePlatforms = platforms.filter((p) => p.showOnHome);
   const visiblePlatforms = homePlatforms.length > 0 ? homePlatforms : platforms.slice(0, 4);
 
@@ -53,7 +48,7 @@ export function HomeView({
           >
             <div className="space-y-6">
               <p className="text-sm font-medium text-[#38BDF8]">
-                创意技术工程师 · 空间界面与独立写作
+                创意技术工程师 · 空间界面与独立开发
               </p>
 
               <h1 className="max-w-xl text-[clamp(2.05rem,3.45vw,3.15rem)] font-semibold leading-[1.18] tracking-tight text-white">
@@ -62,7 +57,7 @@ export function HomeView({
               </h1>
 
               <p className="max-w-lg text-[15.5px] leading-[1.75] text-slate-300">
-                这里记录我的独立 Web 产品、GitHub 开源项目以及长期沉淀的 Markdown 深度思考。移动鼠标或点击画布，与深空粒子场实时交互。
+                这里汇总我的独立 Web 产品与 GitHub 公开项目，互动玩法点开就能在线试玩。移动鼠标或点击画布，与深空粒子场实时交互。
               </p>
             </div>
 
@@ -78,10 +73,10 @@ export function HomeView({
 
               <button
                 type="button"
-                onClick={() => onNavigate('journal')}
+                onClick={() => onNavigate('github')}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/[0.12] bg-white/[0.02] px-5 py-2.5 text-sm font-medium text-slate-200 transition-colors duration-200 hover:border-white/25 hover:text-white whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
               >
-                <span>阅读全部思考</span>
+                <span>查看 GitHub 项目</span>
               </button>
             </div>
           </motion.div>
@@ -134,9 +129,9 @@ export function HomeView({
 
           <div className="space-y-1">
             <p className="font-mono text-2xl font-semibold tabular-nums text-white">
-              {publishedArticles.length}
+              {GITHUB_PROJECTS.length}
             </p>
-            <p className="text-xs text-slate-400">已发布 Markdown 思考录</p>
+            <p className="text-xs text-slate-400">GitHub 公开项目（含在线预览）</p>
           </div>
 
           <div className="space-y-1">
@@ -190,7 +185,7 @@ export function HomeView({
               <span>·</span>
               <span>暗黑光学界面</span>
               <span>·</span>
-              <span>Markdown 长期写作</span>
+              <span>互动玩法在线试玩</span>
               <span>·</span>
               <span>开源工程实验</span>
               <span>·</span>
@@ -276,109 +271,9 @@ export function HomeView({
           })}
         </div>
 
-        {/* GitHub Open-Source Portfolio Showcase Row */}
-        {works.length > 4 && (
-          <div className="grid gap-6 md:grid-cols-2">
-            {works.slice(4).map((work) => (
-              <SpotlightCard key={work.id}>
-                <div className="flex h-full flex-col justify-between gap-6 p-6 sm:p-7">
-                  <div className="space-y-2.5">
-                    <div className="flex items-center gap-2 text-xs text-slate-400">
-                      <span className="text-[#38BDF8]">{work.category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-mono tabular-nums">{work.year}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-mono truncate">
-                        {(work.repoUrl || work.liveUrl).replace(/^https?:\/\//, '')}
-                      </span>
-                    </div>
-                    <h3 className="text-xl font-semibold tracking-tight text-white">
-                      {work.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-slate-400">{work.summary}</p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
-                    <button
-                      type="button"
-                      onClick={() => onSelectWork(work)}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/[0.12] px-4 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-white/30 hover:text-white whitespace-nowrap"
-                    >
-                      <span>查看简介</span>
-                    </button>
-                    <a
-                      href={work.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#2563EB] whitespace-nowrap"
-                    >
-                      <SocialBrandIcon kind="github" className="h-4 w-4" />
-                      <span>浏览仓库</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                </div>
-              </SpotlightCard>
-            ))}
-          </div>
-        )}
       </section>
 
-      {/* Latest Thoughts Editorial Section */}
-      <section className="mx-auto max-w-6xl space-y-8 px-5 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-2">
-            <p className="text-xs font-medium text-[#38BDF8]">02. 思考录</p>
-            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              最新技术随笔与设计洞察
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onNavigate('journal')}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-300 transition-colors hover:text-white whitespace-nowrap"
-          >
-            <span>进入文章归档</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="divide-y divide-white/[0.08] rounded-2xl border border-white/[0.08] bg-[#0B0D13]/92">
-          {latestArticles.map((article) => {
-            const stats = calculateReadingStats(article.content);
-            return (
-              <button
-                key={article.id}
-                type="button"
-                onClick={() => onReadArticle(article.id)}
-                className="group flex w-full flex-col gap-3 px-6 py-6 text-left transition-colors duration-200 hover:bg-white/[0.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#3B82F6] sm:flex-row sm:items-center sm:justify-between sm:gap-8"
-              >
-                <div className="space-y-2 max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
-                    <span className="text-[#38BDF8]">{article.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums">{article.publishedAt}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="tabular-nums">{stats.minutes} 分钟阅读</span>
-                  </div>
-                  <h3 className="text-lg font-semibold tracking-tight text-white transition-colors group-hover:text-[#38BDF8]">
-                    {article.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-slate-400 line-clamp-2">
-                    {article.summary}
-                  </p>
-                </div>
-
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-300 whitespace-nowrap shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white">
-                  <span>阅读全文</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+      <GitHubProjectsSection onNavigate={onNavigate} />
 
       {/* Linked Personal Platforms Preview */}
       <section className="mx-auto max-w-6xl space-y-8 px-5 sm:px-8">

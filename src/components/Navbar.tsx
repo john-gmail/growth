@@ -1,22 +1,21 @@
 import { useState } from 'react';
-import { Menu, PenLine, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { AppRoute } from '../types/blog';
 
 interface NavbarProps {
   activeRoute: AppRoute;
   onNavigate: (route: AppRoute) => void;
-  onOpenNewArticle: () => void;
 }
 
 const NAV_ITEMS: Array<{ route: AppRoute; label: string }> = [
   { route: 'home', label: '首页' },
   { route: 'works', label: '作品' },
-  { route: 'journal', label: '思考' },
+  { route: 'github', label: 'GitHub 项目' },
   { route: 'connect', label: '连接' },
 ];
 
-export function Navbar({ activeRoute, onNavigate, onOpenNewArticle }: NavbarProps) {
+export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = (route: AppRoute) => {
@@ -42,9 +41,7 @@ export function Navbar({ activeRoute, onNavigate, onOpenNewArticle }: NavbarProp
           className="hidden md:flex items-center gap-7 text-sm font-medium"
         >
           {NAV_ITEMS.map((item) => {
-            const isCurrent =
-              activeRoute === item.route ||
-              (item.route === 'journal' && activeRoute === 'article');
+            const isCurrent = activeRoute === item.route;
             return (
               <button
                 key={item.route}
@@ -70,21 +67,15 @@ export function Navbar({ activeRoute, onNavigate, onOpenNewArticle }: NavbarProp
 
         {/* Zone 3: 1 Primary Action CTA */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenNewArticle();
-            }}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] ${
-              activeRoute === 'studio'
-                ? 'bg-[#38BDF8] text-[#050507]'
-                : 'bg-[#3B82F6] text-white hover:bg-[#2563EB]'
-            }`}
+          <a
+            href="https://github.com/john-gmail"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#3B82F6] px-4 py-2 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
           >
-            <PenLine className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>写文章</span>
-          </button>
+            <span>GitHub 主页</span>
+            <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
 
           <button
             type="button"
@@ -111,9 +102,7 @@ export function Navbar({ activeRoute, onNavigate, onOpenNewArticle }: NavbarProp
           >
             <div className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
-                const isCurrent =
-                  activeRoute === item.route ||
-                  (item.route === 'journal' && activeRoute === 'article');
+                const isCurrent = activeRoute === item.route;
                 return (
                   <button
                     key={item.route}

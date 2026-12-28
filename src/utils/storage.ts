@@ -1,6 +1,4 @@
 import {
-  Article,
-  ArticleCategory,
   ParticleMode,
   PersistedBlogData,
   PlatformKind,
@@ -8,18 +6,9 @@ import {
   WorkCategory,
   WorkItem,
 } from '../types/blog';
-import { SEED_ARTICLES, SEED_PLATFORMS } from '../data/seed';
+import { SEED_PLATFORMS } from '../data/seed';
 
-export const STORAGE_KEY = 'johnjiao_blog_platform_v3';
-
-export interface ArticleDraftInput {
-  id?: string;
-  title: string;
-  summary: string;
-  category: Exclude<ArticleCategory, '全部'>;
-  content: string;
-  status: 'published' | 'draft';
-}
+export const STORAGE_KEY = 'johnjiao_blog_platform_v4';
 
 export interface PlatformDraftInput {
   id?: string;
@@ -30,16 +19,6 @@ export interface PlatformDraftInput {
   description: string;
   activityNote: string;
   showOnHome: boolean;
-}
-
-export function validateArticleInput(input: ArticleDraftInput): string | null {
-  if (!input.title.trim()) {
-    return '请输入文章标题后再保存或发布。';
-  }
-  if (!input.content.trim()) {
-    return '请输入 Markdown 正文内容。';
-  }
-  return null;
 }
 
 export function validatePlatformInput(input: PlatformDraftInput): string | null {
@@ -68,63 +47,6 @@ export function formatTodayDate(date: Date = new Date()): string {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
-}
-
-export function upsertArticle(
-  articles: Article[],
-  input: ArticleDraftInput,
-  today: string = formatTodayDate(),
-): { articles: Article[]; saved: Article } {
-  const cleanTitle = input.title.trim();
-  const cleanContent = input.content.trim();
-  const derivedSummary =
-    input.summary.trim() ||
-    cleanContent
-      .replace(/```[\s\S]*?```/g, '')
-      .replace(/[#>*_`~\-\[\]()]/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, 88);
-
-  if (input.id) {
-    const existing = articles.find((a) => a.id === input.id);
-    if (existing) {
-      const updated: Article = {
-        ...existing,
-        title: cleanTitle,
-        summary: derivedSummary,
-        category: input.category,
-        content: cleanContent,
-        status: input.status,
-        updatedAt: today,
-      };
-      return {
-        articles: articles.map((a) => (a.id === input.id ? updated : a)),
-        saved: updated,
-      };
-    }
-  }
-
-  const created: Article = {
-    id: `article-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-    title: cleanTitle,
-    summary: derivedSummary,
-    category: input.category,
-    content: cleanContent,
-    publishedAt: today,
-    updatedAt: today,
-    featured: false,
-    status: input.status,
-  };
-
-  return {
-    articles: [created, ...articles],
-    saved: created,
-  };
-}
-
-export function deleteArticleById(articles: Article[], id: string): Article[] {
-  return articles.filter((article) => article.id !== id);
 }
 
 export function upsertPlatform(
@@ -172,28 +94,8 @@ export function filterWorks(works: WorkItem[], category: WorkCategory): WorkItem
   return works.filter((w) => w.category === category);
 }
 
-export function filterArticles(
-  articles: Article[],
-  category: ArticleCategory,
-  query: string,
-  includeDrafts = true,
-): Article[] {
-  const normalizedQuery = query.trim().toLowerCase();
-  return articles.filter((article) => {
-    if (!includeDrafts && article.status !== 'published') return false;
-    if (category !== '全部' && article.category !== category) return false;
-    if (!normalizedQuery) return true;
-    return (
-      article.title.toLowerCase().includes(normalizedQuery) ||
-      article.summary.toLowerCase().includes(normalizedQuery) ||
-      article.content.toLowerCase().includes(normalizedQuery)
-    );
-  });
-}
-
 export function loadPersistedState(): PersistedBlogData {
   const fallback: PersistedBlogData = {
-    articles: SEED_ARTICLES,
     platforms: SEED_PLATFORMS,
     particleMode: 'orbital',
   };
@@ -205,10 +107,6 @@ export function loadPersistedState(): PersistedBlogData {
     if (!raw) return fallback;
     const parsed = JSON.parse(raw) as Partial<PersistedBlogData>;
     return {
-      articles:
-        Array.isArray(parsed.articles) && parsed.articles.length > 0
-          ? parsed.articles
-          : SEED_ARTICLES,
       platforms:
         Array.isArray(parsed.platforms) && parsed.platforms.length > 0
           ? parsed.platforms
