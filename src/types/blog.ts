@@ -2,6 +2,8 @@ export type AppRoute = 'home' | 'works' | 'github' | 'connect';
 
 export type ParticleMode = 'orbital' | 'matrix' | 'pulse';
 
+export type ThemeMode = 'dark' | 'light';
+
 export type WorkCategory = '全部' | 'MBTI 系列' | '独立应用';
 
 export type PlatformKind =
@@ -59,4 +61,5 @@ export interface SocialPlatform {
 export interface PersistedBlogData {
   platforms: SocialPlatform[];
   particleMode: ParticleMode;
+  theme: ThemeMode;
 }

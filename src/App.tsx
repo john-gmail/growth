@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
-import { AppRoute, ParticleMode, SocialPlatform, WorkItem } from './types/blog';
+import { AppRoute, ParticleMode, SocialPlatform, ThemeMode, WorkItem } from './types/blog';
 import { SEED_WORKS } from './data/seed';
 import {
   deletePlatformById,
   loadPersistedState,
   PlatformDraftInput,
   savePersistedState,
+  toggleThemeMode,
   upsertPlatform,
 } from './utils/storage';
 import { ParticleFieldCanvas } from './components/ParticleFieldCanvas';
@@ -31,13 +32,24 @@ export default function App() {
   const [route, setRoute] = useState<AppRoute>('home');
   const [platforms, setPlatforms] = useState<SocialPlatform[]>(initialState.platforms);
   const [particleMode, setParticleMode] = useState<ParticleMode>(initialState.particleMode);
+  const [theme, setTheme] = useState<ThemeMode>(initialState.theme);
 
   const [selectedWork, setSelectedWork] = useState<WorkItem | null>(null);
   const [warpTrigger, setWarpTrigger] = useState<number>(0);
 
   useEffect(() => {
-    savePersistedState({ platforms, particleMode });
-  }, [platforms, particleMode]);
+    const root = document.documentElement;
+    root.classList.toggle('dark', theme === 'dark');
+    root.style.colorScheme = theme;
+  }, [theme]);
+
+  useEffect(() => {
+    savePersistedState({ platforms, particleMode, theme });
+  }, [platforms, particleMode, theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => toggleThemeMode(prev));
+  };
 
   const navigateTo = (nextRoute: AppRoute) => {
     if (nextRoute !== route) {
@@ -60,13 +72,19 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div
         data-route={route}
-        className="relative min-h-screen bg-[#050507] text-[#F1F5F9] flex flex-col"
+        data-theme={theme}
+        className="relative min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-[#050507] dark:text-[#F1F5F9] flex flex-col transition-colors duration-200"
       >
         {/* Interactive 3D Particle Field Background */}
-        <ParticleFieldCanvas mode={particleMode} warpTrigger={warpTrigger} />
+        <ParticleFieldCanvas mode={particleMode} warpTrigger={warpTrigger} theme={theme} />
 
         {/* Fixed 3-Zone Top Navigation */}
-        <Navbar activeRoute={route} onNavigate={navigateTo} />
+        <Navbar
+          activeRoute={route}
+          onNavigate={navigateTo}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+        />
 
         {/* Sci-fi Warp Light Beam on Page Transition */}
         <AnimatePresence>
@@ -77,7 +95,7 @@ export default function App() {
               initial={{ scaleX: 0, opacity: 0.95 }}
               animate={{ scaleX: 1, opacity: 0 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="pointer-events-none fixed left-0 top-16 z-40 h-[2px] w-full origin-left bg-gradient-to-r from-transparent via-[#38BDF8] to-white"
+              className="pointer-events-none fixed left-0 top-16 z-40 h-[2px] w-full origin-left bg-gradient-to-r from-transparent via-[#2563EB] to-[#38BDF8] dark:via-[#38BDF8] dark:to-white"
             />
           )}
         </AnimatePresence>

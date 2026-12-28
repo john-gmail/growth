@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { AppRoute } from '../types/blog';
+import { AppRoute, ThemeMode } from '../types/blog';
 
 interface NavbarProps {
   activeRoute: AppRoute;
   onNavigate: (route: AppRoute) => void;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
 }
 
 const NAV_ITEMS: Array<{ route: AppRoute; label: string }> = [
@@ -15,7 +17,7 @@ const NAV_ITEMS: Array<{ route: AppRoute; label: string }> = [
   { route: 'connect', label: '连接' },
 ];
 
-export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
+export function Navbar({ activeRoute, onNavigate, theme, onToggleTheme }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = (route: AppRoute) => {
@@ -24,13 +26,13 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#050507]/94">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-[#F8FAFC]/90 backdrop-blur-md transition-colors duration-200 dark:border-white/[0.08] dark:bg-[#050507]/94">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 sm:px-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <button
           type="button"
           onClick={() => handleNavClick('home')}
-          className="font-display text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded"
+          className="font-display text-lg font-semibold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded"
         >
           JOHN JIAO
         </button>
@@ -49,7 +51,9 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
                 onClick={() => handleNavClick(item.route)}
                 aria-current={isCurrent ? 'page' : undefined}
                 className={`relative py-2 whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] rounded ${
-                  isCurrent ? 'text-white' : 'text-slate-400 hover:text-slate-100'
+                  isCurrent
+                    ? 'text-slate-900 dark:text-white'
+                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                 }`}
               >
                 {item.label}
@@ -65,8 +69,23 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: 1 Primary Action CTA */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Theme Toggle + Primary Action CTA */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            data-testid="theme-toggle"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? '切换为浅色主题' : '切换为深色主题'}
+            title={theme === 'dark' ? '切换为浅色主题' : '切换为深色主题'}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors duration-200 hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 dark:border-white/[0.12] dark:bg-white/[0.03] dark:text-slate-200 dark:hover:border-white/25 dark:hover:bg-white/[0.08] dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+
           <a
             href="https://github.com/john-gmail"
             target="_blank"
@@ -82,7 +101,7 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? '关闭导航菜单' : '展开导航菜单'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.1] text-slate-200 md:hidden hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden hover:border-slate-300 dark:border-white/[0.1] dark:text-slate-200 dark:hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -98,7 +117,7 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="border-t border-white/[0.07] bg-[#08090D]/98 px-5 py-4 md:hidden"
+            className="border-t border-slate-200/80 bg-white/98 px-5 py-4 md:hidden dark:border-white/[0.07] dark:bg-[#08090D]/98"
           >
             <div className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => {
@@ -110,12 +129,12 @@ export function Navbar({ activeRoute, onNavigate }: NavbarProps) {
                     onClick={() => handleNavClick(item.route)}
                     className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 text-left text-sm font-medium transition-colors ${
                       isCurrent
-                        ? 'bg-white/[0.06] text-white'
-                        : 'text-slate-400 hover:bg-white/[0.03] hover:text-white'
+                        ? 'bg-slate-100 text-slate-900 dark:bg-white/[0.06] dark:text-white'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.03] dark:hover:text-white'
                     }`}
                   >
                     <span>{item.label}</span>
-                    {isCurrent && <span className="text-xs text-[#38BDF8]">当前</span>}
+                    {isCurrent && <span className="text-xs text-[#2563EB] dark:text-[#38BDF8]">当前</span>}
                   </button>
                 );
               })}

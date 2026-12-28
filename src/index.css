@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Outfit", "Noto Sans SC", system-ui, -apple-system, sans-serif;
@@ -6,12 +7,30 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+:root {
+  --scrollbar-track: #F1F5F9;
+  --scrollbar-thumb: #CBD5E1;
+  --spotlight-glow: rgba(37, 99, 235, 0.09);
+}
+
+html.dark {
+  --scrollbar-track: #050507;
+  --scrollbar-thumb: #232632;
+  --spotlight-glow: rgba(56, 189, 248, 0.13);
+}
+
 @layer base {
   html {
-    background-color: #050507;
-    color: #F1F5F9;
+    background-color: #F8FAFC;
+    color: #0F172A;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    background-color: #050507;
+    color: #F1F5F9;
     color-scheme: dark;
   }
 
@@ -30,18 +49,18 @@
   }
 }
 
-/* Refined dark scrollbar */
+/* Theme-aware scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050507;
+  background: var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232632;
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
 }
 

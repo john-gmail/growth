@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ParticleMode } from '../types/blog';
+import { ParticleMode, ThemeMode } from '../types/blog';
 
 interface Particle {
   x: number;
@@ -26,16 +26,22 @@ interface Shockwave {
 interface ParticleFieldCanvasProps {
   mode: ParticleMode;
   warpTrigger: number;
+  theme: ThemeMode;
 }
 
-export function ParticleFieldCanvas({ mode, warpTrigger }: ParticleFieldCanvasProps) {
+export function ParticleFieldCanvas({ mode, warpTrigger, theme }: ParticleFieldCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const modeRef = useRef<ParticleMode>(mode);
+  const themeRef = useRef<ThemeMode>(theme);
   const warpBoostRef = useRef<number>(0);
 
   useEffect(() => {
     modeRef.current = mode;
   }, [mode]);
+
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
   useEffect(() => {
     if (warpTrigger > 0) {
@@ -57,7 +63,8 @@ export function ParticleFieldCanvas({ mode, warpTrigger }: ParticleFieldCanvasPr
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    let cachedBgGrad: CanvasGradient | null = null;
+    let cachedBgGradDark: CanvasGradient | null = null;
+    let cachedBgGradLight: CanvasGradient | null = null;
 
     const resize = () => {
       width = window.innerWidth;
@@ -69,7 +76,7 @@ export function ParticleFieldCanvas({ mode, warpTrigger }: ParticleFieldCanvasPr
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const bgGrad = ctx.createRadialGradient(
+      const darkGrad = ctx.createRadialGradient(
         width * 0.72,
         height * 0.18,
         20,
@@ -77,10 +84,23 @@ export function ParticleFieldCanvas({ mode, warpTrigger }: ParticleFieldCanvasPr
         height * 0.5,
         Math.max(width, height) * 0.85,
       );
-      bgGrad.addColorStop(0, 'rgba(37, 99, 235, 0.11)');
-      bgGrad.addColorStop(0.45, 'rgba(15, 23, 42, 0.05)');
-      bgGrad.addColorStop(1, 'rgba(5, 5, 7, 0)');
-      cachedBgGrad = bgGrad;
+      darkGrad.addColorStop(0, 'rgba(37, 99, 235, 0.11)');
+      darkGrad.addColorStop(0.45, 'rgba(15, 23, 42, 0.05)');
+      darkGrad.addColorStop(1, 'rgba(5, 5, 7, 0)');
+      cachedBgGradDark = darkGrad;
+
+      const lightGrad = ctx.createRadialGradient(
+        width * 0.72,
+        height * 0.18,
+        20,
+        width * 0.5,
+        height * 0.5,
+        Math.max(width, height) * 0.85,
+      );
+      lightGrad.addColorStop(0, 'rgba(37, 99, 235, 0.08)');
+      lightGrad.addColorStop(0.45, 'rgba(14, 165, 233, 0.04)');
+      lightGrad.addColorStop(1, 'rgba(248, 250, 252, 0)');
+      cachedBgGradLight = lightGrad;
     };
 
     resize();
@@ -176,8 +196,10 @@ export function ParticleFieldCanvas({ mode, warpTrigger }: ParticleFieldCanvasPr
 
       ctx.clearRect(0, 0, width, height);
 
-      if (cachedBgGrad) {
-        ctx.fillStyle = cachedBgGrad;
+      const isLight = themeRef.current === 'light';
+      const activeBgGrad = isLight ? cachedBgGradLight : cachedBgGradDark;
+      if (activeBgGrad) {
+        ctx.fillStyle = activeBgGrad;
         ctx.fillRect(0, 0, width, height);
       }
 
@@ -303,7 +325,7 @@ export function ParticleFieldCanvas({ mode, warpTrigger }: ParticleFieldCanvasPr
           }
         }
       }
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+      ctx.strokeStyle = isLight ? 'rgba(71, 85, 105, 0.14)' : 'rgba(148, 163, 184, 0.16)';
       ctx.stroke();
 
       ctx.beginPath();
@@ -320,7 +342,7 @@ export function ParticleFieldCanvas({ mode, warpTrigger }: ParticleFieldCanvasPr
           }
         }
       }
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.24)';
+      ctx.strokeStyle = isLight ? 'rgba(37, 99, 235, 0.18)' : 'rgba(56, 189, 248, 0.24)';
       ctx.stroke();
 
       // Batched cursor magnetic links
@@ -337,7 +359,7 @@ export function ParticleFieldCanvas({ mode, warpTrigger }: ParticleFieldCanvasPr
           }
         }
         ctx.lineWidth = 0.95;
-        ctx.strokeStyle = 'rgba(59, 130, 246, 0.36)';
+        ctx.strokeStyle = isLight ? 'rgba(37, 99, 235, 0.30)' : 'rgba(59, 130, 246, 0.36)';
         ctx.stroke();
       }
 
@@ -353,7 +375,7 @@ export function ParticleFieldCanvas({ mode, warpTrigger }: ParticleFieldCanvasPr
           ctx.lineTo(tx, ty);
         }
         ctx.lineWidth = 1.1;
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+        ctx.strokeStyle = isLight ? 'rgba(37, 99, 235, 0.32)' : 'rgba(56, 189, 248, 0.42)';
         ctx.stroke();
       }
 
@@ -365,7 +387,7 @@ export function ParticleFieldCanvas({ mode, warpTrigger }: ParticleFieldCanvasPr
         ctx.moveTo(p.sx + p.radius, p.sy);
         ctx.arc(p.sx, p.sy, p.radius, 0, Math.PI * 2);
       }
-      ctx.fillStyle = 'rgba(226, 232, 240, 0.68)';
+      ctx.fillStyle = isLight ? 'rgba(51, 65, 85, 0.48)' : 'rgba(226, 232, 240, 0.68)';
       ctx.fill();
 
       ctx.beginPath();
@@ -375,7 +397,7 @@ export function ParticleFieldCanvas({ mode, warpTrigger }: ParticleFieldCanvasPr
         ctx.moveTo(p.sx + p.radius, p.sy);
         ctx.arc(p.sx, p.sy, p.radius, 0, Math.PI * 2);
       }
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.85)';
+      ctx.fillStyle = isLight ? 'rgba(37, 99, 235, 0.72)' : 'rgba(56, 189, 248, 0.85)';
       ctx.fill();
 
       // Shockwave rings
@@ -387,7 +409,9 @@ export function ParticleFieldCanvas({ mode, warpTrigger }: ParticleFieldCanvasPr
           shockwaves.splice(i, 1);
           continue;
         }
-        ctx.strokeStyle = `rgba(56, 189, 248, ${sw.alpha.toFixed(3)})`;
+        ctx.strokeStyle = isLight
+          ? `rgba(37, 99, 235, ${(sw.alpha * 0.8).toFixed(3)})`
+          : `rgba(56, 189, 248, ${sw.alpha.toFixed(3)})`;
         ctx.lineWidth = 1.3;
         ctx.beginPath();
         ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
@@ -426,6 +450,7 @@ export function ParticleFieldCanvas({ mode, warpTrigger }: ParticleFieldCanvasPr
       ref={canvasRef}
       data-testid="particle-canvas"
       data-mode={mode}
+      data-theme={theme}
       aria-hidden="true"
       className="fixed inset-0 z-0 pointer-events-none"
     />

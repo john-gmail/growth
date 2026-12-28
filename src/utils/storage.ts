@@ -3,6 +3,7 @@ import {
   PersistedBlogData,
   PlatformKind,
   SocialPlatform,
+  ThemeMode,
   WorkCategory,
   WorkItem,
 } from '../types/blog';
@@ -94,10 +95,15 @@ export function filterWorks(works: WorkItem[], category: WorkCategory): WorkItem
   return works.filter((w) => w.category === category);
 }
 
+export function toggleThemeMode(theme: ThemeMode): ThemeMode {
+  return theme === 'dark' ? 'light' : 'dark';
+}
+
 export function loadPersistedState(): PersistedBlogData {
   const fallback: PersistedBlogData = {
     platforms: SEED_PLATFORMS,
     particleMode: 'orbital',
+    theme: 'dark',
   };
 
   if (typeof window === 'undefined') return fallback;
@@ -117,6 +123,7 @@ export function loadPersistedState(): PersistedBlogData {
         parsed.particleMode === 'pulse'
           ? parsed.particleMode
           : 'orbital',
+      theme: parsed.theme === 'light' || parsed.theme === 'dark' ? parsed.theme : 'dark',
     };
   } catch {
     return fallback;

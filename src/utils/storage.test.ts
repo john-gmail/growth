@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {
   deletePlatformById,
   filterWorks,
+  loadPersistedState,
+  toggleThemeMode,
   upsertPlatform,
   validatePlatformInput,
 } from './storage';
@@ -76,4 +78,10 @@ test('GitHub projects list public john-gmail repos with previews', () => {
   assert.equal(growth?.previewUrl, 'https://john-gmail.github.io/growth/');
   const fighter = GITHUB_PROJECTS.find((project) => project.repo === 'fighter');
   assert.equal(fighter?.previewUrl, 'https://john-gmail.github.io/fighter/');
+});
+
+test('theme mode toggles cleanly and defaults to dark', () => {
+  assert.equal(loadPersistedState().theme, 'dark');
+  assert.equal(toggleThemeMode('dark'), 'light');
+  assert.equal(toggleThemeMode('light'), 'dark');
 });

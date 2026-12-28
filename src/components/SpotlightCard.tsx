@@ -50,7 +50,7 @@ export function SpotlightCard({
           ? `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`
           : undefined,
       }}
-      className={`relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0D13]/92 transition-[transform,border-color] duration-200 ease-out hover:border-[#3B82F6]/40 ${className}`}
+      className={`relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white/92 shadow-sm transition-[transform,border-color,background-color,box-shadow] duration-200 ease-out hover:border-[#3B82F6]/45 hover:shadow-md dark:border-white/[0.08] dark:bg-[#0B0D13]/92 dark:shadow-none dark:hover:border-[#3B82F6]/40 ${className}`}
     >
       {/* Pointer-tracked radial specular sheen */}
       <div
@@ -58,7 +58,7 @@ export function SpotlightCard({
         className="pointer-events-none absolute inset-0 transition-opacity duration-200"
         style={{
           opacity: coords.active ? 1 : 0,
-          background: `radial-gradient(420px circle at ${coords.x}% ${coords.y}%, rgba(56, 189, 248, 0.13), transparent 60%)`,
+          background: `radial-gradient(420px circle at ${coords.x}% ${coords.y}%, var(--spotlight-glow), transparent 60%)`,
         }}
       />
       <div className="relative z-10 h-full">{children}</div>
