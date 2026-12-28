@@ -217,58 +217,48 @@ export function HomeView({
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
-          {works.slice(0, 4).map((work, index) => {
-            const isWide = index === 0 || index === 3;
-            return (
-              <SpotlightCard
-                key={work.id}
-                className={isWide ? 'md:col-span-2' : 'md:col-span-1'}
+          {works.slice(0, 3).map((work) => (
+            <SpotlightCard key={work.id}>
+              <button
+                type="button"
+                onClick={() => onSelectWork(work)}
+                aria-label={`查看作品详情：${work.title}`}
+                className="group flex h-full w-full flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#38BDF8]"
               >
-                <button
-                  type="button"
-                  onClick={() => onSelectWork(work)}
-                  aria-label={`查看作品详情：${work.title}`}
-                  className="group flex h-full w-full flex-col text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#38BDF8]"
-                >
-                  <div
-                    className={`relative w-full overflow-hidden bg-[#050507] ${
-                      isWide ? 'aspect-[16/9]' : 'aspect-[4/3]'
-                    }`}
-                  >
-                    <SafeImage
-                      src={work.image}
-                      alt={work.title}
-                      title={work.title}
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F14] via-transparent to-transparent opacity-80" />
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#050507]">
+                  <SafeImage
+                    src={work.image}
+                    alt={work.title}
+                    title={work.title}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F14] via-transparent to-transparent opacity-80" />
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between space-y-4 p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 text-xs text-slate-400">
+                      <span>{work.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono tabular-nums">{work.year}</span>
+                    </div>
+                    <h3 className="text-xl font-semibold tracking-tight text-white transition-colors group-hover:text-[#38BDF8]">
+                      {work.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-slate-400">{work.subtitle}</p>
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between space-y-4 p-6">
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-xs text-slate-400">
-                        <span>{work.category}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono tabular-nums">{work.year}</span>
-                      </div>
-                      <h3 className="text-xl font-semibold tracking-tight text-white transition-colors group-hover:text-[#38BDF8]">
-                        {work.title}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-slate-400">{work.subtitle}</p>
-                    </div>
-
-                    <div className="flex items-center justify-between pt-2 text-xs text-slate-400">
-                      <span className="font-mono truncate">{work.liveUrl.replace(/^https?:\/\//, '')}</span>
-                      <span className="inline-flex items-center gap-1 font-medium text-slate-200 whitespace-nowrap shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
-                        <span>展开</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#38BDF8]" />
-                      </span>
-                    </div>
+                  <div className="flex items-center justify-between pt-2 text-xs text-slate-400">
+                    <span className="font-mono truncate">{work.liveUrl.replace(/^https?:\/\//, '')}</span>
+                    <span className="inline-flex items-center gap-1 font-medium text-slate-200 whitespace-nowrap shrink-0 transition-transform duration-200 group-hover:translate-x-0.5">
+                      <span>展开</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#38BDF8]" />
+                    </span>
                   </div>
-                </button>
-              </SpotlightCard>
-            );
-          })}
+                </div>
+              </button>
+            </SpotlightCard>
+          ))}
         </div>
 
       </section>

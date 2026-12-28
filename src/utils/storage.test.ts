@@ -54,9 +54,12 @@ test('validatePlatformInput and upsertPlatform manage linked social platforms', 
 
 test('filterWorks narrows collections accurately', () => {
   assert.equal(filterWorks(SEED_WORKS, '全部').length, SEED_WORKS.length);
-  assert.equal(filterWorks(SEED_WORKS, 'MBTI 系列').length, 3);
+  assert.equal(filterWorks(SEED_WORKS, 'MBTI 系列').length, 2);
   assert.equal(filterWorks(SEED_WORKS, '独立应用').length, 1);
-
+  assert.equal(
+    SEED_WORKS.some((work) => work.liveUrl.includes('mbti-tx')),
+    false,
+  );
 });
 
 test('GitHub projects list public john-gmail repos with previews', () => {

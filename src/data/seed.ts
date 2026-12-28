@@ -46,27 +46,6 @@ export const SEED_WORKS: WorkItem[] = [
     repoUrl: 'https://github.com/jiaojinqian',
   },
   {
-    id: 'work-mbti-tx',
-    title: 'MBTI 视觉动效版',
-    subtitle: 'mbti-tx.niulai.hk · 强化视觉表现与动态过渡的测评实验',
-    category: 'MBTI 系列',
-    year: '2026',
-    role: '视觉动效与前端工程',
-    featured: true,
-    span: 'standard',
-    image: './src/assets/images/work_kinetic_type_1797300664742.jpg',
-    summary:
-      '将更具冲击力的动效语言与场景氛围融入性格测评流程，通过流畅的转场动画与精致的视觉反馈，让每一次选择都富有仪式感与沉浸感。',
-    highlights: [
-      '细腻的题目切换动效与结果页视觉呈现，增强探索乐趣',
-      '高性能硬件加速动画，在不同分辨率下保持丝滑帧率',
-      '支持即时在线访问体验完整交互效果',
-    ],
-    stack: ['mbti-tx.niulai.hk', 'Motion UI', 'Visual Design'],
-    liveUrl: 'https://mbti-tx.niulai.hk',
-    repoUrl: 'https://github.com/jiaojinqian',
-  },
-  {
     id: 'work-lx-app',
     title: 'LX 独立应用空间',
     subtitle: 'lx.niulai.hk · 面向日常效率与创意探索的线上独立站点',

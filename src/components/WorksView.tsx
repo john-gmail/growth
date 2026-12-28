@@ -58,7 +58,13 @@ export function WorksView({ works, onSelectWork }: WorksViewProps) {
           <p className="text-sm text-slate-400">当前分类下暂无展示作品。</p>
         </div>
       ) : (
-        <div className="grid gap-6 md:grid-cols-2">
+        <div
+          className={
+            visibleWorks.length === 3
+              ? 'grid gap-6 md:grid-cols-2 lg:grid-cols-3'
+              : 'grid gap-6 md:grid-cols-2'
+          }
+        >
           {visibleWorks.map((work) => (
             <SpotlightCard key={work.id}>
               <div className="flex h-full flex-col">
