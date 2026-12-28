@@ -2,6 +2,7 @@
 
 个人站点：汇总独立 Web 产品、GitHub 公开项目与关联平台入口，带交互粒子场背景。
 
+- 预览站点：https://work.niulai.hk
 - 仓库：https://github.com/john-gmail/growth
 - GitHub 主页：https://github.com/john-gmail
 
@@ -20,8 +21,8 @@
 | --- | --- | --- |
 | [kuaishou-yoola-plays](https://github.com/john-gmail/kuaishou-yoola-plays) | 快手 Yoola 互动玩法三款：夜市摊主60秒、跨年倒数别手抖、春节红包雨大作战 | https://john-gmail.github.io/kuaishou-yoola-plays/ |
 | [douyin-mini-sites](https://github.com/john-gmail/douyin-mini-sites) | 抖音小站5个：今日好运签、城市漫游盲盒、早餐搭配师、节奏大师挑战、成语接龙擂台 | https://john-gmail.github.io/douyin-mini-sites/ |
-| [growth](https://github.com/john-gmail/growth) | 本站源码（React + Vite + TypeScript） | 本站即预览 |
-| [fighter](https://github.com/john-gmail/fighter) | 霓虹星际战机 Neon Starfighter 弹幕射击游戏 | 暂无在线预览 |
+| [growth](https://github.com/john-gmail/growth) | 本站源码（React + Vite + TypeScript） | https://work.niulai.hk |
+| [fighter](https://github.com/john-gmail/fighter) | 霓虹星际战机 Neon Starfighter 弹幕射击游戏 | https://john-gmail.github.io/fighter/ |
 
 项目数据维护在 `src/data/githubProjects.ts`，只收录公开仓库；私有仓库不展示在本站。
 

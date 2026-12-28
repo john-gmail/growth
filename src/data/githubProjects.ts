@@ -36,9 +36,9 @@ export const GITHUB_PROJECTS: GitHubProject[] = [
     description:
       '个人成长站点：本站的源码，汇总独立 Web 产品、GitHub 公开项目与关联平台入口，带交互粒子场背景。',
     language: 'TypeScript',
-    updatedAt: '2026-12-22',
+    updatedAt: '2026-12-28',
     repoUrl: 'https://github.com/john-gmail/growth',
-    previewNote: '你正在看的这个站点就是它',
+    previewUrl: 'https://work.niulai.hk',
     highlights: ['React + Vite + TypeScript', '作品展厅', 'GitHub 项目模块'],
   },
   {
@@ -47,9 +47,9 @@ export const GITHUB_PROJECTS: GitHubProject[] = [
     description:
       '霓虹赛博朋克风格的星际战机弹幕射击游戏，包含粒子爆炸特效、动态星空背景、多种敌机、道具升级、EMP 全屏清屏大招与纯代码合成的复古电子音效。',
     language: 'TypeScript',
-    updatedAt: '2026-12-15',
+    updatedAt: '2026-12-28',
     repoUrl: 'https://github.com/john-gmail/fighter',
-    previewNote: '暂无在线预览，可到仓库查看源码',
+    previewUrl: 'https://john-gmail.github.io/fighter/',
     highlights: ['弹幕射击', '粒子爆炸特效', '道具升级', 'EMP 全屏大招'],
   },
 ];
