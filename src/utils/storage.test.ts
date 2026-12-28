@@ -65,15 +65,19 @@ test('filterWorks narrows collections accurately', () => {
 });
 
 test('GitHub projects list public john-gmail repos with previews', () => {
-  assert.ok(GITHUB_PROJECTS.length >= 4);
+  assert.ok(GITHUB_PROJECTS.length >= 6);
   for (const project of GITHUB_PROJECTS) {
     assert.ok(project.repoUrl.startsWith('https://github.com/john-gmail/'));
   }
   const previews = GITHUB_PROJECTS.filter((project) => project.previewUrl);
-  assert.ok(previews.length >= 4);
+  assert.ok(previews.length >= 6);
   for (const project of previews) {
     assert.ok(project.previewUrl?.startsWith('https://john-gmail.github.io/'));
   }
+  const miniGames = GITHUB_PROJECTS.find((project) => project.repo === 'mini-games');
+  assert.equal(miniGames?.previewUrl, 'https://john-gmail.github.io/mini-games/');
+  const nienie = GITHUB_PROJECTS.find((project) => project.repo === 'nienie');
+  assert.equal(nienie?.previewUrl, 'https://john-gmail.github.io/nienie/');
   const growth = GITHUB_PROJECTS.find((project) => project.repo === 'growth');
   assert.equal(growth?.previewUrl, 'https://john-gmail.github.io/growth/');
   const fighter = GITHUB_PROJECTS.find((project) => project.repo === 'fighter');

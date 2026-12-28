@@ -101,7 +101,7 @@ export function GitHubProjectsSection({
             github.com/john-gmail 公开项目
           </h2>
           <p className="max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            互动玩法、抖音小站与独立站点源码都在这里，能在线试玩的直接点「在线预览」。
+            小游戏馆、星云捏捏、弹幕射击、互动玩法与独立站点源码都在这里，全部支持点击「在线预览」直接试玩。
           </p>
         </div>
 
@@ -135,7 +135,7 @@ export function GitHubView() {
             公开项目与在线预览
           </h1>
           <p className="max-w-xl text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
-            这里汇总 github.com/john-gmail 上的公开仓库：快手 Yoola 互动玩法、抖音小站、本站源码与霓虹星际战机。带在线预览的点开就能玩，其余可直达仓库看源码。
+            这里汇总 github.com/john-gmail 上的全部公开仓库：抖音小站游戏馆、星云捏捏、霓虹星际战机、快手 Yoola 互动玩法、抖音小站与本站源码。全部提供在线预览，点开就能体验。
           </p>
         </div>
 
