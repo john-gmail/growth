@@ -38,7 +38,7 @@ export const GITHUB_PROJECTS: GitHubProject[] = [
     language: 'TypeScript',
     updatedAt: '2026-12-28',
     repoUrl: 'https://github.com/john-gmail/growth',
-    previewUrl: 'https://work.niulai.hk',
+    previewUrl: 'https://john-gmail.github.io/growth/',
     highlights: ['React + Vite + TypeScript', '作品展厅', 'GitHub 项目模块'],
   },
   {

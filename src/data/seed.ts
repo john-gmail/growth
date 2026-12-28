@@ -1,6 +1,6 @@
 import { SocialPlatform, WorkItem } from '../types/blog';
 
-export const HERO_VISUAL_URL = '/src/assets/images/hero_orbital_studio_1797300665025.jpg';
+export const HERO_VISUAL_URL = './src/assets/images/hero_orbital_studio_1797300665025.jpg';
 
 export const SEED_WORKS: WorkItem[] = [
   {
@@ -12,7 +12,7 @@ export const SEED_WORKS: WorkItem[] = [
     role: '独立开发与体验设计',
     featured: true,
     span: 'wide',
-    image: '/src/assets/images/work_spatial_os_1797300664353.jpg',
+    image: './src/assets/images/work_spatial_os_1797300664353.jpg',
     summary:
       '构建结构清晰、反馈即时的在线 MBTI 人格测试体验，涵盖完整维度题库、实时进度追踪与多维度性格特征解读，帮助访客快速定位认知偏好与沟通风格。',
     highlights: [
@@ -33,7 +33,7 @@ export const SEED_WORKS: WorkItem[] = [
     role: '全栈实现与界面打磨',
     featured: true,
     span: 'standard',
-    image: '/src/assets/images/work_neural_synth_1797300664880.jpg',
+    image: './src/assets/images/work_neural_synth_1797300664880.jpg',
     summary:
       '围绕“更短决策路径与更低认知负担”打造的精简版 MBTI 测评站点，优化题目节奏与选项反馈，让用户在碎片时间内即可获得结构化人格分析。',
     highlights: [
@@ -54,7 +54,7 @@ export const SEED_WORKS: WorkItem[] = [
     role: '视觉动效与前端工程',
     featured: true,
     span: 'standard',
-    image: '/src/assets/images/work_kinetic_type_1797300664742.jpg',
+    image: './src/assets/images/work_kinetic_type_1797300664742.jpg',
     summary:
       '将更具冲击力的动效语言与场景氛围融入性格测评流程，通过流畅的转场动画与精致的视觉反馈，让每一次选择都富有仪式感与沉浸感。',
     highlights: [
@@ -75,7 +75,7 @@ export const SEED_WORKS: WorkItem[] = [
     role: '产品构思与独立开发',
     featured: true,
     span: 'wide',
-    image: '/src/assets/images/work_quantum_viz_1797300666578.jpg',
+    image: './src/assets/images/work_quantum_viz_1797300666578.jpg',
     summary:
       '独立构思并上线运行的 Web 应用项目，聚焦简洁直观的交互体验与稳定快速的响应表现，持续迭代功能并探索更多实用数字工具形态。',
     highlights: [

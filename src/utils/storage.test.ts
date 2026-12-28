@@ -67,13 +67,10 @@ test('GitHub projects list public john-gmail repos with previews', () => {
   const previews = GITHUB_PROJECTS.filter((project) => project.previewUrl);
   assert.ok(previews.length >= 4);
   for (const project of previews) {
-    assert.ok(
-      project.previewUrl?.startsWith('https://john-gmail.github.io/') ||
-        project.previewUrl === 'https://work.niulai.hk',
-    );
+    assert.ok(project.previewUrl?.startsWith('https://john-gmail.github.io/'));
   }
   const growth = GITHUB_PROJECTS.find((project) => project.repo === 'growth');
-  assert.equal(growth?.previewUrl, 'https://work.niulai.hk');
+  assert.equal(growth?.previewUrl, 'https://john-gmail.github.io/growth/');
   const fighter = GITHUB_PROJECTS.find((project) => project.repo === 'fighter');
   assert.equal(fighter?.previewUrl, 'https://john-gmail.github.io/fighter/');
 });
