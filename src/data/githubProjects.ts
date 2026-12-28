@@ -17,6 +17,7 @@ export const GITHUB_PROJECTS: GitHubProject[] = [
     updatedAt: '2026-12-28',
     repoUrl: 'https://github.com/john-gmail/kuaishou-yoola-plays',
     previewUrl: 'https://john-gmail.github.io/kuaishou-yoola-plays/',
+    previewImage: './src/assets/images/project-kuaishou-yoola-plays.png',
     highlights: ['夜市摊主60秒', '跨年倒数别手抖', '春节红包雨大作战', '点开预览即可试玩'],
   },
   {
@@ -28,6 +29,7 @@ export const GITHUB_PROJECTS: GitHubProject[] = [
     updatedAt: '2026-12-28',
     repoUrl: 'https://github.com/john-gmail/douyin-mini-sites',
     previewUrl: 'https://john-gmail.github.io/douyin-mini-sites/',
+    previewImage: './src/assets/images/project-douyin-mini-sites.png',
     highlights: ['今日好运签', '城市漫游盲盒', '早餐搭配师', '节奏大师挑战', '成语接龙擂台'],
   },
   {
@@ -39,6 +41,7 @@ export const GITHUB_PROJECTS: GitHubProject[] = [
     updatedAt: '2026-12-28',
     repoUrl: 'https://github.com/john-gmail/growth',
     previewUrl: 'https://john-gmail.github.io/growth/',
+    previewImage: './src/assets/images/project-growth.png',
     highlights: ['React + Vite + TypeScript', '作品展厅', 'GitHub 项目模块'],
   },
   {
@@ -50,6 +53,7 @@ export const GITHUB_PROJECTS: GitHubProject[] = [
     updatedAt: '2026-12-28',
     repoUrl: 'https://github.com/john-gmail/fighter',
     previewUrl: 'https://john-gmail.github.io/fighter/',
+    previewImage: './src/assets/images/project-fighter.png',
     highlights: ['弹幕射击', '粒子爆炸特效', '道具升级', 'EMP 全屏大招'],
   },
 ];

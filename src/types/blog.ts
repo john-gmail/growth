@@ -38,6 +38,8 @@ export interface GitHubProject {
   repoUrl: string;
   /** Online preview (GitHub Pages) when one is live. */
   previewUrl?: string;
+  /** Real runtime screenshot for the project card. */
+  previewImage?: string;
   /** Note shown instead of a preview button when there is no live preview. */
   previewNote?: string;
   highlights: string[];

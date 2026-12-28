@@ -1,13 +1,34 @@
 import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 import { AppRoute } from '../types/blog';
 import { GITHUB_PROFILE_URL, GITHUB_PROJECTS } from '../data/githubProjects';
+import { SafeImage } from './SafeImage';
 import { SpotlightCard } from './SpotlightCard';
 import { SocialBrandIcon } from './SocialBrandIcon';
 
 function ProjectCard({ project }: { project: (typeof GITHUB_PROJECTS)[number] }) {
+  const previewHref = project.previewUrl || project.repoUrl;
+
   return (
     <SpotlightCard>
-      <div className="flex h-full flex-col justify-between gap-6 p-6 sm:p-7">
+      <div className="flex h-full flex-col">
+        {project.previewImage && (
+          <a
+            href={previewHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`打开项目在线预览：${project.title}`}
+            className="group relative block aspect-[16/10] w-full overflow-hidden bg-[#050507] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#38BDF8]"
+          >
+            <SafeImage
+              src={project.previewImage}
+              alt={`${project.title} 实际运行截图`}
+              title={project.title}
+              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F14] via-transparent to-transparent opacity-80" />
+          </a>
+        )}
+        <div className="flex flex-1 flex-col justify-between gap-6 p-6 sm:p-7">
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
             <span className="inline-flex items-center gap-1.5 text-[#38BDF8]">
@@ -58,6 +79,7 @@ function ProjectCard({ project }: { project: (typeof GITHUB_PROJECTS)[number] })
             <span>查看仓库</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
+        </div>
         </div>
       </div>
     </SpotlightCard>

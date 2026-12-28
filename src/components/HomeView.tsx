@@ -92,8 +92,8 @@ export function HomeView({
               <div className="relative h-full w-full overflow-hidden">
                 <SafeImage
                   src={HERO_VISUAL_URL}
-                  alt="黑曜石与精密钛环悬浮的暗黑空间视觉装置"
-                  title="个人数字空间视觉"
+                  alt="MBTI 人格洞察测评（mbti.niulai.hk）实际运行画面"
+                  title="MBTI 人格洞察 · mbti.niulai.hk"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/85 via-[#050507]/15 to-transparent" />
